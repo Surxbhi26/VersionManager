@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Version Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>
+            <span class="status-dot" id="statusDot"></span>
+            Version Manager
+        </h1>
+        <div class="header-actions">
+            <button class="btn btn-primary" id="addBtn">+ Add Release</button>
+        </div>
+    </header>
+
+    <div class="tabs">
+        <button class="tab active" data-tab="current">Current Versions</button>
+        <button class="tab" data-tab="history">History</button>
+        <button class="tab" data-tab="breaking">Breaking</button>
+    </div>
+
+    <div id="current-tab" class="tab-content">
+        <div class="app-grid" id="appGrid">
+            <div class="loading">Loading...</div>
+        </div>
+    </div>
+
+    <div id="history-tab" class="tab-content" style="display:none;">
+        <div class="history-list">
+            <div class="history-header">
+                <div>App</div>
+                <div>Version</div>
+                <div>Platform</div>
+                <div>Env</div>
+                <div>Notes</div>
+                <div>Date</div>
+            </div>
+            <div id="historyBody"></div>
+        </div>
+    </div>
+
+    <div id="breaking-tab" class="tab-content" style="display:none;">
+        <div class="history-list">
+            <div class="history-header">
+                <div>App</div>
+                <div>Version</div>
+                <div>Platform</div>
+                <div>Env</div>
+                <div>Notes</div>
+                <div>Date</div>
+            </div>
+            <div id="breakingBody"></div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div class="modal-overlay" id="addModal">
+        <div class="modal">
+            <div class="modal-header">
+                <span class="modal-title" id="modalTitle">Add Release</span>
+                <button class="modal-close" id="closeAddModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="editId" value="">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">App</label>
+                        <select class="form-select" id="appSelect">
+                            <option value="ios-parent">iOS Parent</option>
+                            <option value="ios-partner">iOS Partner</option>
+                            <option value="android-parent">Android Parent</option>
+                            <option value="android-partner">Android Partner</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Environment</label>
+                        <select class="form-select" id="envSelect">
+                            <option value="production">Production</option>
+                            <option value="development">Development</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Version</label>
+                        <input type="text" class="form-input" id="versionInput" placeholder="2.4.1">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Build</label>
+                        <input type="text" class="form-input" id="buildInput" placeholder="156">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-checkbox">
+                        <input type="checkbox" id="breakingCheck">
+                        <span>Breaking changes</span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Release Notes</label>
+                    <textarea class="form-textarea" id="notesInput" placeholder="What's new..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="cancelBtn">Cancel</button>
+                <button class="btn btn-primary" id="saveBtn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notes Modal -->
+    <div class="modal-overlay" id="notesModal">
+        <div class="modal">
+            <div class="modal-header">
+                <span class="modal-title" id="notesTitle">Release Notes</span>
+                <button class="modal-close" id="closeNotesModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="notesContent" style="color: var(--text-secondary); line-height: 1.7;"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
