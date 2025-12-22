@@ -1,9 +1,0 @@
-{
-  "appId": "com.yourname.versionmanager",
-  "appName": "Version Manager",
-  "webDir": "public",
-  "server": {
-    "url": "https://versionmanager-wqbc.onrender.com/",
-    "cleartext": true
-  }
-}

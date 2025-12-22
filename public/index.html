@@ -7,11 +7,26 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <!-- Simple Passkey Popup -->
+    <div class="passkey-overlay" id="passkeyOverlay">
+        <h2 class="pass">Enter Passkey</h2>
+        <div class="passkey-box">
+            
+            <input type="password" id="passkeyInput" placeholder="Enter passkey" autocomplete="off">
+                <button type="button" id="togglePass">👁</button>
+
+            <button id="unlockBtn">→</button>
+        </div>
+        <div class="passkey-error" id="passkeyError"></div>
+    </div>
+
+    <!-- Main App -->
     <header>
         <h1>
             <span class="status-dot" id="statusDot"></span>
             Version Manager
         </h1>
+        <button class="btn btn-sm" id="logoutBtn">Logout</button>
     </header>
 
     <div class="tabs">
@@ -24,8 +39,6 @@
         <div class="app-grid" id="appGrid">
             <div class="loading">Loading...</div>
         </div>
-        
-        <!-- Add Release Button at Bottom -->
         <div class="add-release-container">
             <button class="btn btn-primary btn-full" id="addBtn">+ Add Release</button>
         </div>

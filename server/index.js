@@ -41,6 +41,19 @@ async function connectDB() {
         console.error('❌ MongoDB connection error:', err.message);
         process.exit(1);
     }
+    await initPasskey();
+}
+// Initialize default passkey
+async function initPasskey() {
+    const existing = await db.collection('settings').findOne({ key: 'passkey' });
+    if (!existing) {
+        await db.collection('settings').insertOne({
+            key: 'passkey',
+            value: 'admin123',
+            created_at: new Date()
+        });
+        console.log('✅ Default passkey created: admin123');
+    }
 }
 
 async function seedData() {
@@ -62,7 +75,26 @@ async function seedData() {
 // =============================================
 // API Routes
 // =============================================
+// Verify passkey
+app.post('/api/auth', async (req, res) => {
+    try {
+        const { passkey } = req.body;
+        
+        if (!passkey) {
+            return res.status(400).json({ success: false, error: 'Passkey required' });
+        }
 
+        const setting = await db.collection('settings').findOne({ key: 'passkey' });
+        
+        if (passkey === setting.value) {
+            return res.json({ success: true });
+        } else {
+            return res.status(401).json({ success: false, error: 'Invalid passkey' });
+        }
+    } catch (err) {
+        res.status(500).json({ success: false, error: err.message });
+    }
+});
 // Health check
 app.get('/api/health', (req, res) => {
     res.json({ status: 'ok', database: db ? 'connected' : 'disconnected' });
